@@ -1,0 +1,59 @@
+- generic [ref=e2]:
+  - text:   
+  - banner [ref=e6]:
+    - generic [ref=e8]:
+      - generic [ref=e9]:
+        - text: 
+        - link "logo" [ref=e10] [cursor=pointer]:
+          - /url: /
+          - img "logo" [ref=e11]
+      - list [ref=e14]:
+        - listitem [ref=e15] [cursor=pointer]:
+          - link "상-점" [ref=e16]:
+            - /url: /shop
+        - listitem [ref=e17] [cursor=pointer]:
+          - link "부업합니다" [ref=e18]:
+            - /url: /work
+        - listitem [ref=e19] [cursor=pointer]:
+          - link "알려드립니다" [ref=e20]:
+            - /url: /notice
+        - listitem [ref=e21] [cursor=pointer]:
+          - link "문의게시판" [ref=e22]:
+            - /url: /untitled-1
+        - listitem [ref=e23] [cursor=pointer]:
+          - link "ꔛ아무개씨ꔛ" [ref=e24]:
+            - /url: /about
+      - generic [ref=e26]:
+        - generic [ref=e27]:
+          - generic [ref=e28]:
+            - generic [ref=e29] [cursor=pointer]: 
+            - searchbox [ref=e31]
+          - generic [ref=e32] [cursor=pointer]: 
+        - generic [ref=e33] [cursor=pointer]:
+          - generic [ref=e34]: 
+          - text: 
+        - generic [ref=e35] [cursor=pointer]:
+          - generic [ref=e36]: 
+          - text: 
+    - text:        
+  - generic [ref=e39]:
+    - generic [ref=e54]:
+      - link [ref=e56] [cursor=pointer]:
+        - /url: /product/53-49-116-117-143
+      - link [ref=e60] [cursor=pointer]:
+        - /url: /product/53-49-116-142
+      - link [ref=e64] [cursor=pointer]:
+        - /url: /product/152-134-135
+      - link [ref=e68] [cursor=pointer]:
+        - /url: /product/152-134
+      - link [ref=e72] [cursor=pointer]:
+        - /url: /product/53-49-116-117-118
+      - link [ref=e76] [cursor=pointer]:
+        - /url: /product/53-49-116-117-118-119-120
+    - paragraph [ref=e109]: "@ahmugae_c"
+  - contentinfo
+  - generic [ref=e111] [cursor=pointer]:
+    - text:              
+    - generic [ref=e112]: 
+    - text:   
+  - text: 

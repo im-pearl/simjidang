@@ -1,0 +1,52 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - heading "🐢 가벼운학습지 - 콜라보 학습지 디자인 🐢" [level=2] [ref=e3]
+    - paragraph [ref=e4]: 🐢 가벼운학습지 - 콜라보 학습지 디자인 🐢 ✦ 레모네이드 - 가벼운 학습지'아무개씨 x 가벼운 학습지' 학습지 [기획 및 디자인]- 학습지, 단어장 표지 [ 디자인 ]- 학습진도표, 책받침, 북스탠드 [ 디자인 ]- 누군가의 미니 상장 카드 [ 맞춤 제작 ]- 화환 마스킹 테이프 [ 맞춤 제작 ]/2023. 9
+  - generic [ref=e5]:
+    - text:   
+    - banner [ref=e9]:
+      - generic [ref=e11]:
+        - generic [ref=e12]:
+          - text: 
+          - link "logo" [ref=e13] [cursor=pointer]:
+            - /url: /
+            - img "logo" [ref=e14]
+        - list [ref=e17]:
+          - listitem [ref=e18] [cursor=pointer]:
+            - link "상-점" [ref=e19]:
+              - /url: /shop
+          - listitem [ref=e20] [cursor=pointer]:
+            - link "부업합니다" [ref=e21]:
+              - /url: /work
+          - listitem [ref=e22] [cursor=pointer]:
+            - link "알려드립니다" [ref=e23]:
+              - /url: /notice
+          - listitem [ref=e24] [cursor=pointer]:
+            - link "문의게시판" [ref=e25]:
+              - /url: /untitled-1
+          - listitem [ref=e26] [cursor=pointer]:
+            - link "ꔛ아무개씨ꔛ" [ref=e27]:
+              - /url: /about
+        - generic [ref=e29]:
+          - generic [ref=e30]:
+            - generic [ref=e31]:
+              - generic [ref=e32] [cursor=pointer]: 
+              - searchbox [ref=e34]
+            - generic [ref=e35] [cursor=pointer]: 
+          - generic [ref=e36] [cursor=pointer]:
+            - generic [ref=e37]: 
+            - text: 
+          - generic [ref=e38] [cursor=pointer]:
+            - generic [ref=e39]: 
+            - text: 
+      - text:        
+    - generic [ref=e43]:
+      - generic: 
+      - generic:
+        - generic:  
+    - contentinfo [ref=e44]
+    - generic [ref=e46] [cursor=pointer]:
+      - text:              
+      - generic [ref=e47]: 
+      - text:   
+    - text: 

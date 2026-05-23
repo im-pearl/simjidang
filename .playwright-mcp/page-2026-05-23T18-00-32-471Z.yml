@@ -1,0 +1,72 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - heading "🌝국립경주박물관 - 추석 행사 홍보물 디자인 🌝" [level=2] [ref=e3]
+    - paragraph [ref=e4]: 🌝국립경주박물관 - 추석 행사 기념품 제작 및 홍보물 디자인 🌝 ✦ 국립경주박물관 - 방문 기념품 <유물운세카드> (디자인 및 맞춤 제작)- 홍보물 포스터 2종 (디자인) ㄴ A3 포스터 ㄴ SNS용 포스터 /2024.9
+  - generic [ref=e5]:
+    - text:   
+    - banner [ref=e9]:
+      - generic [ref=e11]:
+        - generic [ref=e12]:
+          - text: 
+          - link "logo" [ref=e13] [cursor=pointer]:
+            - /url: /
+            - img "logo" [ref=e14]
+        - list [ref=e17]:
+          - listitem [ref=e18] [cursor=pointer]:
+            - link "상-점" [ref=e19]:
+              - /url: /shop
+          - listitem [ref=e20] [cursor=pointer]:
+            - link "부업합니다" [ref=e21]:
+              - /url: /work
+          - listitem [ref=e22] [cursor=pointer]:
+            - link "알려드립니다" [ref=e23]:
+              - /url: /notice
+          - listitem [ref=e24] [cursor=pointer]:
+            - link "문의게시판" [ref=e25]:
+              - /url: /untitled-1
+          - listitem [ref=e26] [cursor=pointer]:
+            - link "ꔛ아무개씨ꔛ" [ref=e27]:
+              - /url: /about
+        - generic [ref=e29]:
+          - generic [ref=e30]:
+            - generic [ref=e31]:
+              - generic [ref=e32] [cursor=pointer]: 
+              - searchbox [ref=e34]
+            - generic [ref=e35] [cursor=pointer]: 
+          - link "" [ref=e36] [cursor=pointer]:
+            - /url: /login?returnUrl=/blogPost/untitled-14
+            - generic [ref=e37]: 
+            - text: 
+          - link "" [ref=e38] [cursor=pointer]:
+            - /url: /cart/0
+            - generic [ref=e39]: 
+            - text: 
+      - text:        
+    - generic [ref=e43]:
+      - generic: 
+      - generic:
+        - generic:  
+    - contentinfo [ref=e44]:
+      - generic [ref=e47]:
+        - generic [ref=e48]:
+          - generic [ref=e49]:
+            - paragraph [ref=e50]: "상호: 아무개씨 | 대표: 강세아 | 개인정보관리책임자: 강세아 | 전화: 010-2537-0028 | 이메일: ahmugaec@gmail.com"
+            - paragraph [ref=e51]: "주소: 경기도 안산시 단원구 다리간3길 29 2층 | 사업자등록번호: 455-31-00368 | 통신판매: 2018-서울마포-1765 | 호스팅제공자: (주)식스샵"
+          - link "안전구매(에스크로) 서비스 가맹점" [ref=e53] [cursor=pointer]:
+            - /url: https://consumer.tosspayments.com/escrow/detail?mertid=SS_siahmugamf
+            - img
+            - text: 안전구매(에스크로) 서비스 가맹점
+          - generic [ref=e54]:
+            - link "이용약관" [ref=e56] [cursor=pointer]:
+              - /url: /policy
+            - link "개인정보처리방침" [ref=e58] [cursor=pointer]:
+              - /url: /privacy
+            - generic [ref=e60] [cursor=pointer]: 사업자정보확인
+          - generic [ref=e62]: Copyright © 아무개씨 All rights reserved.
+        - generic:
+          - list
+    - generic [ref=e64] [cursor=pointer]:
+      - text:              
+      - generic [ref=e65]: 
+      - text:   
+    - text: 
