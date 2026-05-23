@@ -2,9 +2,9 @@
 
 /**
  * 일러스트 자리 placeholder.
- * 실제 일러스트가 들어오기 전까지 모든 굿즈·오브제·공간 일러스트는
- * 이 컴포넌트가 손그림 톤의 단순 라인 도형으로 자리를 잡아준다.
- * variant별로 다른 sketch를 보여주므로 사이트가 빈 박스로 보이지 않는다.
+ * 톤: 굵은 검정 외곽선(약 3.5px) + 평면 채색 (cream / brown / gold / vermilion / orange).
+ * 옛 점집 간판·인쇄물 풍의 따뜻한 키치. 데드팬 정면 응시 허용.
+ * 실제 일러스트가 들어오면 이 컴포넌트를 <img>로 교체.
  */
 
 type Variant =
@@ -29,21 +29,22 @@ type Variant =
 type Props = {
   variant: Variant;
   className?: string;
-  tone?: "ink" | "lamp" | "vermilion";
+  tone?: "ink" | "lamp" | "vermilion"; // 보존되나 stroke는 항상 ink
 };
 
-const tones = {
-  ink: "var(--ink)",
-  lamp: "var(--lamp-warm)",
-  vermilion: "var(--vermilion)",
-};
+const INK = "var(--ink)";
+const CREAM = "var(--cream)";
+const CREAM_LIGHT = "var(--cream-light)";
+const VERM = "var(--vermilion)";
+const ORANGE = "var(--orange)";
+const GOLD = "var(--gold)";
+const BROWN = "var(--brown)";
+const SW = 3.5; // 외곽선 두께 (3~4px)
 
-export function Illust({ variant, className, tone = "ink" }: Props) {
-  const stroke = tones[tone];
+export function Illust({ variant, className }: Props) {
   const common = {
-    fill: "none",
-    stroke,
-    strokeWidth: 1.6,
+    stroke: INK,
+    strokeWidth: SW,
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
   };
@@ -51,226 +52,308 @@ export function Illust({ variant, className, tone = "ink" }: Props) {
   switch (variant) {
     case "jinmyosu":
       return (
-        <svg viewBox="0 0 120 100" className={className}>
-          <g {...common}>
-            <path d="M20 75 Q22 50 38 45 Q48 35 60 38 Q72 35 82 45 Q98 50 100 75" />
-            <path d="M30 75 L30 88 M48 78 L48 90 M72 78 L72 90 M90 75 L90 88" />
-            <path d="M52 32 Q60 22 68 32" />
-            <circle cx="48" cy="50" r="2" fill={stroke} />
-            <circle cx="72" cy="50" r="2" fill={stroke} />
-            <path d="M55 60 Q60 64 65 60" />
-            <path d="M38 38 Q40 30 44 30 M82 38 Q80 30 76 30" />
-          </g>
+        <svg viewBox="0 0 140 120" className={className}>
+          {/* 몸체 */}
+          <path
+            d="M22 88 Q24 56 42 50 Q54 38 70 42 Q86 38 98 50 Q116 56 118 88 L118 96 L22 96 Z"
+            fill={BROWN}
+            {...common}
+          />
+          {/* 다리 */}
+          <rect x="30" y="92" width="14" height="20" fill={BROWN} {...common} />
+          <rect x="56" y="92" width="14" height="20" fill={BROWN} {...common} />
+          <rect x="74" y="92" width="14" height="20" fill={BROWN} {...common} />
+          <rect x="100" y="92" width="14" height="20" fill={BROWN} {...common} />
+          {/* 뿔 */}
+          <path d="M58 36 Q62 22 70 22 Q78 22 82 36" fill={GOLD} {...common} />
+          {/* 갈기 */}
+          <path
+            d="M40 50 Q42 42 48 44 M92 50 Q98 42 100 44"
+            fill="none"
+            {...common}
+          />
+          {/* 눈 */}
+          <circle cx="54" cy="58" r="3.5" fill={INK} />
+          <circle cx="86" cy="58" r="3.5" fill={INK} />
+          {/* 입 */}
+          <path d="M62 72 Q70 76 78 72" fill="none" {...common} />
         </svg>
       );
     case "bigyeokjincheonloe":
       return (
-        <svg viewBox="0 0 120 120" className={className}>
-          <g {...common}>
-            <circle cx="60" cy="68" r="38" />
-            <path d="M60 30 L60 18 Q60 12 66 10" />
-            <path d="M66 10 Q70 8 70 4" strokeDasharray="2 3" />
-            <path d="M38 55 Q40 50 45 50 M82 55 Q80 50 75 50" />
-            <path d="M48 78 L52 82 M70 78 L74 82 M58 88 L62 92" />
-          </g>
+        <svg viewBox="0 0 140 140" className={className}>
+          {/* 본체 */}
+          <circle cx="70" cy="80" r="44" fill={INK} {...common} />
+          {/* 돌기 */}
+          <circle cx="48" cy="70" r="3" fill={GOLD} />
+          <circle cx="92" cy="68" r="3" fill={GOLD} />
+          <circle cx="58" cy="100" r="3" fill={GOLD} />
+          <circle cx="84" cy="98" r="3" fill={GOLD} />
+          {/* 도화선 */}
+          <path
+            d="M70 36 L70 22 Q70 14 78 12"
+            fill="none"
+            stroke={BROWN}
+            strokeWidth={SW}
+            strokeLinecap="round"
+          />
+          {/* 도화선 끝 빛 */}
+          <circle cx="80" cy="10" r="5" fill={GOLD} {...common} />
         </svg>
       );
     case "hyang":
       return (
-        <svg viewBox="0 0 80 120" className={className}>
-          <g {...common}>
-            <line x1="40" y1="35" x2="40" y2="100" />
-            <ellipse cx="40" cy="105" rx="14" ry="3" />
-            <path d="M40 30 Q36 24 40 18 Q44 12 40 6" strokeDasharray="2 3" />
-          </g>
+        <svg viewBox="0 0 100 140" className={className}>
+          {/* 받침 */}
+          <ellipse cx="50" cy="118" rx="22" ry="6" fill={BROWN} {...common} />
+          {/* 향대 */}
+          <rect x="48" y="48" width="4" height="70" fill={INK} />
+          {/* 연기 */}
+          <path
+            d="M50 44 Q42 36 50 28 Q58 20 50 12"
+            fill="none"
+            stroke={ORANGE}
+            strokeWidth={SW}
+            strokeLinecap="round"
+          />
+          {/* 끝 불씨 */}
+          <circle cx="50" cy="46" r="3" fill={GOLD} />
         </svg>
       );
     case "bujeok":
       return (
-        <svg viewBox="0 0 80 110" className={className}>
-          <g {...common}>
-            <rect x="14" y="14" width="52" height="82" />
-            <path d="M40 30 L40 80 M30 45 L50 45 M28 60 L52 60 M32 75 L48 75" />
-          </g>
+        <svg viewBox="0 0 90 120" className={className}>
+          <rect x="10" y="10" width="70" height="100" fill={GOLD} {...common} />
+          {/* 추상 도형 */}
+          <path
+            d="M45 28 L45 90 M30 50 L60 50 M28 70 L62 70 M34 84 L56 84"
+            fill="none"
+            stroke={INK}
+            strokeWidth={SW}
+            strokeLinecap="round"
+          />
+          {/* 모서리 인장 */}
+          <rect x="62" y="14" width="14" height="14" fill={VERM} {...common} />
         </svg>
       );
     case "jeompae":
       return (
-        <svg viewBox="0 0 120 80" className={className}>
-          <g {...common}>
-            <rect x="14" y="20" width="28" height="44" />
-            <rect x="46" y="28" width="28" height="44" />
-            <rect x="78" y="20" width="28" height="44" />
-            <path d="M22 32 L34 32 M22 42 L34 42 M54 40 L66 40 M86 32 L98 32" />
-          </g>
+        <svg viewBox="0 0 140 90" className={className}>
+          <rect x="14" y="22" width="32" height="50" fill={CREAM_LIGHT} {...common} />
+          <rect x="54" y="30" width="32" height="50" fill={CREAM_LIGHT} {...common} />
+          <rect x="94" y="22" width="32" height="50" fill={CREAM_LIGHT} {...common} />
+          {/* 추상 마크 */}
+          <circle cx="70" cy="55" r="5" fill={GOLD} />
+          <rect x="24" y="38" width="12" height="3" fill={INK} />
+          <rect x="104" y="38" width="12" height="3" fill={INK} />
         </svg>
       );
     case "book":
       return (
-        <svg viewBox="0 0 120 90" className={className}>
-          <g {...common}>
-            <rect x="14" y="55" width="92" height="22" />
-            <rect x="22" y="35" width="76" height="20" />
-            <rect x="30" y="18" width="60" height="17" />
-            <line x1="14" y1="66" x2="106" y2="66" />
-            <line x1="22" y1="45" x2="98" y2="45" />
-            <line x1="30" y1="27" x2="90" y2="27" />
-          </g>
+        <svg viewBox="0 0 140 100" className={className}>
+          {/* 아래단 (큰) */}
+          <rect x="14" y="68" width="112" height="22" fill={BROWN} {...common} />
+          <rect x="14" y="68" width="112" height="6" fill={GOLD} />
+          {/* 가운데단 */}
+          <rect x="24" y="44" width="92" height="22" fill={CREAM} {...common} />
+          <rect x="24" y="44" width="92" height="5" fill={VERM} />
+          {/* 위단 */}
+          <rect x="38" y="22" width="64" height="20" fill={BROWN} {...common} />
+          <rect x="38" y="22" width="64" height="5" fill={GOLD} />
         </svg>
       );
     case "vessel":
       return (
-        <svg viewBox="0 0 100 100" className={className}>
-          <g {...common}>
-            <path d="M28 36 Q28 28 36 28 L64 28 Q72 28 72 36" />
-            <path d="M28 36 Q22 50 30 76 Q34 84 50 84 Q66 84 70 76 Q78 50 72 36" />
-            <ellipse cx="50" cy="36" rx="22" ry="3" />
-            <path d="M40 50 Q50 56 60 50" />
-          </g>
+        <svg viewBox="0 0 120 120" className={className}>
+          {/* 몸체 */}
+          <path
+            d="M32 42 Q24 60 34 90 Q40 100 60 100 Q80 100 86 90 Q96 60 88 42 Z"
+            fill={BROWN}
+            {...common}
+          />
+          {/* 입구 */}
+          <ellipse cx="60" cy="42" rx="28" ry="6" fill={GOLD} {...common} />
+          {/* 굽 */}
+          <rect x="48" y="100" width="24" height="6" fill={BROWN} {...common} />
         </svg>
       );
     case "lantern":
       return (
-        <svg viewBox="0 0 80 110" className={className}>
-          <g {...common}>
-            <line x1="40" y1="8" x2="40" y2="18" />
-            <ellipse cx="40" cy="20" rx="14" ry="3" />
-            <path d="M26 22 Q22 50 26 78 L54 78 Q58 50 54 22 Z" />
-            <ellipse cx="40" cy="80" rx="14" ry="3" />
-            <line x1="40" y1="83" x2="40" y2="98" />
-            <path d="M34 100 L46 100 L43 106 L37 106 Z" />
-          </g>
+        <svg viewBox="0 0 90 130" className={className}>
+          {/* 줄 */}
+          <line x1="45" y1="6" x2="45" y2="22" stroke={INK} strokeWidth="2" />
+          {/* 윗 받침 */}
+          <ellipse cx="45" cy="24" rx="18" ry="4" fill={BROWN} {...common} />
+          {/* 한지 패널 */}
+          <path
+            d="M28 26 Q22 62 28 96 L62 96 Q68 62 62 26 Z"
+            fill={GOLD}
+            {...common}
+          />
+          {/* 한지 가운데 디테일 */}
+          <line x1="45" y1="34" x2="45" y2="88" stroke={BROWN} strokeWidth="2" />
+          {/* 아래 받침 */}
+          <ellipse cx="45" cy="98" rx="18" ry="4" fill={BROWN} {...common} />
+          {/* 술 */}
+          <line x1="45" y1="100" x2="45" y2="116" stroke={INK} strokeWidth="2" />
+          <path
+            d="M37 118 L53 118 L49 126 L41 126 Z"
+            fill={VERM}
+            {...common}
+          />
         </svg>
       );
     case "shrine":
       return (
-        <svg viewBox="0 0 240 180" className={className}>
-          <g {...common}>
-            {/* 지붕 */}
-            <path d="M30 80 L120 35 L210 80" />
-            <path d="M40 80 L40 76 L200 76 L200 80" />
-            {/* 기둥·벽 */}
-            <line x1="60" y1="80" x2="60" y2="150" />
-            <line x1="180" y1="80" x2="180" y2="150" />
-            <line x1="60" y1="150" x2="180" y2="150" />
-            {/* 문 */}
-            <rect x="100" y="100" width="40" height="50" />
-            <line x1="120" y1="100" x2="120" y2="150" />
-            {/* 간판 */}
-            <rect x="100" y="58" width="40" height="14" />
-          </g>
+        <svg viewBox="0 0 260 200" className={className}>
+          {/* 지붕 */}
+          <path
+            d="M30 86 L130 36 L230 86 L230 96 L30 96 Z"
+            fill={INK}
+            {...common}
+          />
+          {/* 벽 */}
+          <rect x="60" y="96" width="140" height="76" fill={BROWN} {...common} />
+          {/* 문 */}
+          <rect x="108" y="116" width="44" height="56" fill={INK} {...common} />
+          <line x1="130" y1="116" x2="130" y2="172" stroke={GOLD} strokeWidth="2" />
+          {/* 간판 */}
+          <rect x="102" y="64" width="56" height="18" fill={VERM} {...common} />
           {/* 등불 */}
-          <g>
-            <circle cx="48" cy="92" r="6" fill="var(--lamp)" opacity="0.85" />
-            <circle cx="192" cy="92" r="6" fill="var(--lamp)" opacity="0.85" />
-          </g>
+          <circle cx="50" cy="104" r="8" fill={GOLD} {...common} />
+          <circle cx="210" cy="104" r="8" fill={GOLD} {...common} />
         </svg>
       );
     case "mountain-left":
       return (
-        <svg viewBox="0 0 300 160" className={className}>
-          <g {...common}>
-            <path d="M0 140 L60 70 L100 110 L160 50 L220 130 L300 90 L300 160 L0 160 Z" />
-            <path d="M30 130 Q60 100 90 130" strokeDasharray="2 4" />
-          </g>
+        <svg viewBox="0 0 320 180" className={className}>
+          {/* 뒤쪽 산 (옅은 톤) */}
+          <path
+            d="M0 130 L70 60 L120 100 L180 40 L240 110 L320 80 L320 180 L0 180 Z"
+            fill={CREAM}
+            {...common}
+          />
         </svg>
       );
     case "mountain-right":
       return (
-        <svg viewBox="0 0 300 140" className={className}>
-          <g {...common}>
-            <path d="M0 120 L80 60 L140 100 L200 40 L260 90 L300 80 L300 140 L0 140 Z" />
-          </g>
+        <svg viewBox="0 0 320 160" className={className}>
+          <path
+            d="M0 120 L80 50 L150 90 L210 30 L270 80 L320 70 L320 160 L0 160 Z"
+            fill={BROWN}
+            {...common}
+          />
         </svg>
       );
     case "mountain-top":
       return (
-        <svg viewBox="0 0 400 100" className={className}>
-          <g {...common}>
-            <path d="M0 80 L60 40 L100 70 L160 30 L210 60 L260 25 L320 65 L400 50" />
-          </g>
+        <svg viewBox="0 0 420 110" className={className}>
+          <path
+            d="M0 80 L60 40 L100 70 L160 30 L210 60 L260 25 L320 65 L420 50"
+            fill="none"
+            {...common}
+          />
         </svg>
       );
     case "house-pharmacy":
       return (
-        <svg viewBox="0 0 140 130" className={className}>
-          <g {...common}>
-            <path d="M10 60 L70 20 L130 60" />
-            <line x1="20" y1="58" x2="20" y2="120" />
-            <line x1="120" y1="58" x2="120" y2="120" />
-            <line x1="20" y1="120" x2="120" y2="120" />
-            <rect x="50" y="80" width="40" height="40" />
-            <rect x="48" y="48" width="44" height="14" />
-            <line x1="70" y1="80" x2="70" y2="120" />
-          </g>
+        <svg viewBox="0 0 160 150" className={className}>
+          {/* 지붕 */}
+          <path d="M10 66 L80 22 L150 66 L150 78 L10 78 Z" fill={INK} {...common} />
+          {/* 벽 */}
+          <rect x="24" y="78" width="112" height="60" fill={BROWN} {...common} />
+          {/* 문 */}
+          <rect x="62" y="94" width="36" height="44" fill={INK} {...common} />
+          {/* 간판 */}
+          <rect x="56" y="50" width="48" height="14" fill={VERM} {...common} />
         </svg>
       );
     case "house-shop":
       return (
-        <svg viewBox="0 0 160 140" className={className}>
-          <g {...common}>
-            <path d="M10 55 L80 18 L150 55" />
-            <line x1="20" y1="55" x2="20" y2="130" />
-            <line x1="140" y1="55" x2="140" y2="130" />
-            <line x1="20" y1="130" x2="140" y2="130" />
-            <rect x="35" y="70" width="35" height="40" />
-            <rect x="90" y="70" width="35" height="40" />
-            <rect x="55" y="40" width="50" height="14" />
-            <line x1="52" y1="70" x2="52" y2="110" />
-            <line x1="107" y1="70" x2="107" y2="110" />
-          </g>
+        <svg viewBox="0 0 180 150" className={className}>
+          {/* 지붕 */}
+          <path d="M10 60 L90 18 L170 60 L170 72 L10 72 Z" fill={INK} {...common} />
+          {/* 벽 */}
+          <rect x="24" y="72" width="132" height="66" fill={BROWN} {...common} />
+          {/* 진열창 둘 */}
+          <rect x="40" y="86" width="36" height="38" fill={GOLD} {...common} />
+          <rect x="104" y="86" width="36" height="38" fill={GOLD} {...common} />
+          {/* 간판 */}
+          <rect x="62" y="44" width="56" height="14" fill={VERM} {...common} />
         </svg>
       );
     case "house-archive":
       return (
-        <svg viewBox="0 0 130 140" className={className}>
-          <g {...common}>
-            <path d="M10 55 L65 22 L120 55" />
-            <line x1="18" y1="55" x2="18" y2="125" />
-            <line x1="112" y1="55" x2="112" y2="125" />
-            <line x1="18" y1="125" x2="112" y2="125" />
-            <line x1="30" y1="70" x2="100" y2="70" />
-            <line x1="30" y1="90" x2="100" y2="90" />
-            <line x1="30" y1="110" x2="100" y2="110" />
-            <line x1="40" y1="70" x2="40" y2="110" />
-            <line x1="65" y1="70" x2="65" y2="110" />
-            <line x1="88" y1="70" x2="88" y2="110" />
-            <rect x="48" y="42" width="34" height="12" />
-          </g>
+        <svg viewBox="0 0 150 150" className={className}>
+          {/* 지붕 */}
+          <path d="M10 60 L75 24 L140 60 L140 72 L10 72 Z" fill={INK} {...common} />
+          {/* 벽 */}
+          <rect x="22" y="72" width="106" height="66" fill={BROWN} {...common} />
+          {/* 책장 칸 */}
+          <line x1="22" y1="92" x2="128" y2="92" stroke={INK} strokeWidth="2" />
+          <line x1="22" y1="112" x2="128" y2="112" stroke={INK} strokeWidth="2" />
+          <line x1="56" y1="72" x2="56" y2="138" stroke={INK} strokeWidth="2" />
+          <line x1="94" y1="72" x2="94" y2="138" stroke={INK} strokeWidth="2" />
+          {/* 작은 책 색 점들 */}
+          <rect x="28" y="78" width="22" height="10" fill={GOLD} />
+          <rect x="62" y="98" width="26" height="10" fill={VERM} />
+          <rect x="100" y="118" width="22" height="14" fill={GOLD} />
+          {/* 간판 */}
+          <rect x="50" y="44" width="50" height="14" fill={VERM} {...common} />
         </svg>
       );
     case "paws-with-paper":
       return (
-        <svg viewBox="0 0 240 220" className={className}>
+        <svg viewBox="0 0 260 240" className={className}>
           {/* 종이 */}
-          <g
-            transform="rotate(-2 120 110)"
-            fill="var(--paper)"
-            stroke={stroke}
-            strokeWidth="1.4"
-          >
-            <rect x="60" y="40" width="120" height="120" />
+          <g transform="rotate(-2 130 110)">
+            <rect
+              x="64"
+              y="40"
+              width="130"
+              height="130"
+              fill={CREAM}
+              {...common}
+            />
           </g>
-          {/* 앞발 두 짝 (아래에서 종이를 받침) */}
-          <g fill={stroke}>
-            <path d="M40 220 L40 180 Q40 160 60 160 Q80 160 80 180 L80 220 Z" opacity="0.95" />
-            <ellipse cx="50" cy="172" rx="4" ry="3" fill="var(--paper-light)" opacity="0.5" />
-            <ellipse cx="62" cy="170" rx="4" ry="3" fill="var(--paper-light)" opacity="0.5" />
-            <ellipse cx="74" cy="172" rx="4" ry="3" fill="var(--paper-light)" opacity="0.5" />
-            <path d="M160 220 L160 180 Q160 160 180 160 Q200 160 200 180 L200 220 Z" opacity="0.95" />
-            <ellipse cx="170" cy="172" rx="4" ry="3" fill="var(--paper-light)" opacity="0.5" />
-            <ellipse cx="182" cy="170" rx="4" ry="3" fill="var(--paper-light)" opacity="0.5" />
-            <ellipse cx="194" cy="172" rx="4" ry="3" fill="var(--paper-light)" opacity="0.5" />
-          </g>
+          {/* 발 */}
+          <path
+            d="M36 240 L36 192 Q36 168 60 168 Q84 168 84 192 L84 240 Z"
+            fill={INK}
+            {...common}
+          />
+          <ellipse cx="48" cy="180" rx="4.5" ry="3.5" fill={CREAM_LIGHT} />
+          <ellipse cx="60" cy="178" rx="4.5" ry="3.5" fill={CREAM_LIGHT} />
+          <ellipse cx="72" cy="180" rx="4.5" ry="3.5" fill={CREAM_LIGHT} />
+          <path
+            d="M176 240 L176 192 Q176 168 200 168 Q224 168 224 192 L224 240 Z"
+            fill={INK}
+            {...common}
+          />
+          <ellipse cx="188" cy="180" rx="4.5" ry="3.5" fill={CREAM_LIGHT} />
+          <ellipse cx="200" cy="178" rx="4.5" ry="3.5" fill={CREAM_LIGHT} />
+          <ellipse cx="212" cy="180" rx="4.5" ry="3.5" fill={CREAM_LIGHT} />
         </svg>
       );
     case "paws-holding":
       return (
-        <svg viewBox="0 0 240 200" className={className}>
-          <g fill={stroke}>
-            <path d="M40 200 L40 160 Q40 140 60 140 Q80 140 80 160 L80 200 Z" />
-            <path d="M160 200 L160 160 Q160 140 180 140 Q200 140 200 160 L200 200 Z" />
-          </g>
+        <svg viewBox="0 0 260 220" className={className}>
+          <path
+            d="M36 220 L36 170 Q36 148 60 148 Q84 148 84 170 L84 220 Z"
+            fill={INK}
+            {...common}
+          />
+          <ellipse cx="48" cy="158" rx="4.5" ry="3.5" fill={CREAM_LIGHT} />
+          <ellipse cx="60" cy="156" rx="4.5" ry="3.5" fill={CREAM_LIGHT} />
+          <ellipse cx="72" cy="158" rx="4.5" ry="3.5" fill={CREAM_LIGHT} />
+          <path
+            d="M176 220 L176 170 Q176 148 200 148 Q224 148 224 170 L224 220 Z"
+            fill={INK}
+            {...common}
+          />
+          <ellipse cx="188" cy="158" rx="4.5" ry="3.5" fill={CREAM_LIGHT} />
+          <ellipse cx="200" cy="156" rx="4.5" ry="3.5" fill={CREAM_LIGHT} />
+          <ellipse cx="212" cy="158" rx="4.5" ry="3.5" fill={CREAM_LIGHT} />
         </svg>
       );
   }

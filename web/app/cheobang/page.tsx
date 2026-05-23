@@ -88,7 +88,7 @@ export default function CheobangPage() {
       {/* intro: 비어 있는 어둠 */}
       {step === "intro" && (
         <p
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-sm tracking-[0.4em] text-[color:var(--paper-light)]/40 animate-fade-in"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-sm tracking-[0.4em] text-[color:var(--cream-light)]/40 animate-fade-in"
           style={{ animationDelay: "0.4s" }}
         >
           처방소
@@ -168,7 +168,7 @@ function PaperWithQuestion<T extends string>({
       {/* 발 두 짝이 종이를 들고 올라옴 */}
       <div className="animate-paw-rise">
         <div
-          className="paper-grain relative mx-auto w-[320px] p-8"
+          className="cream-grain relative mx-auto w-[320px] p-8"
           style={{
             transform: "rotate(-1.5deg)",
             boxShadow: "0 30px 60px rgba(0,0,0,0.5)",

@@ -26,7 +26,7 @@ export default function ShopPage() {
   return (
     <main
       className="min-h-screen px-6 pb-24 pt-16 sm:px-12"
-      style={{ backgroundColor: "var(--paper-light)" }}
+      style={{ backgroundColor: "var(--cream-light)" }}
     >
       <header className="mx-auto mb-10 max-w-6xl">
         <h1 className="font-display text-3xl text-ink">진열방</h1>
@@ -61,7 +61,7 @@ export default function ShopPage() {
           <li key={p.slug}>
             <Link href={`/shop/${p.slug}`} className="group block">
               <div
-                className="paper-grain flex aspect-square items-center justify-center transition-transform duration-300 group-hover:-translate-y-1"
+                className="cream-grain flex aspect-square items-center justify-center transition-transform duration-300 group-hover:-translate-y-1"
                 style={{ boxShadow: "0 6px 18px rgba(0,0,0,0.08)" }}
               >
                 <Illust

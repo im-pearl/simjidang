@@ -46,7 +46,7 @@ export default function MapPage() {
   return (
     <main
       className="relative min-h-screen overflow-hidden"
-      style={{ backgroundColor: "var(--paper-light)" }}
+      style={{ backgroundColor: "var(--cream-light)" }}
     >
       {/* 산수 배경 */}
       <div className="absolute inset-0 overflow-hidden">
@@ -107,7 +107,7 @@ export default function MapPage() {
               <div
                 className="inline-block px-3 py-1 font-display text-sm"
                 style={{
-                  backgroundColor: "var(--paper)",
+                  backgroundColor: "var(--cream)",
                   color: "var(--ink)",
                   boxShadow: "0 1px 0 rgba(0,0,0,0.15)",
                 }}

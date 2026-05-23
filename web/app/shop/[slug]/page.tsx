@@ -3,6 +3,7 @@
 import { notFound, useParams } from "next/navigation";
 import Link from "next/link";
 import { getProduct } from "@/data/products";
+import { getObject } from "@/data/objects";
 import { Illust } from "@/components/Illust";
 import { useCart } from "@/lib/cart";
 import { won } from "@/lib/format";
@@ -23,10 +24,12 @@ export default function ProductDetailPage() {
 
   if (!product) return notFound();
 
+  const obj = product.relatedObject ? getObject(product.relatedObject) : null;
+
   return (
     <main
       className="min-h-screen px-6 pb-24 pt-16 sm:px-12"
-      style={{ backgroundColor: "var(--paper-light)" }}
+      style={{ backgroundColor: "var(--cream-light)" }}
     >
       <Link
         href="/shop"
@@ -37,7 +40,7 @@ export default function ProductDetailPage() {
 
       <div className="mx-auto grid max-w-4xl gap-12 md:grid-cols-2">
         <div
-          className="paper-grain flex aspect-square items-center justify-center"
+          className="cream-grain flex aspect-square items-center justify-center"
           style={{ boxShadow: "0 10px 30px rgba(0,0,0,0.12)" }}
         >
           <Illust
@@ -79,23 +82,38 @@ export default function ProductDetailPage() {
             className="mt-10 py-4 text-sm font-bold tracking-wider"
             style={{
               backgroundColor: "var(--ink)",
-              color: "var(--paper-light)",
+              color: "var(--cream-light)",
             }}
           >
-            함에 넣기
+            챙기기
           </button>
-
-          {product.relatedObject && (
-            <Link
-              href={`/archive/${product.relatedObject}`}
-              className="mt-4 text-center text-xs text-ink-soft/80 hover:text-vermilion"
-            >
-              본래의 의미 읽기 →
-            </Link>
-          )}
         </div>
       </div>
+
+      {/* 본래의 의미 + 심지의 재해석 — 상품 상세 아래에 펼쳐짐 */}
+      {obj && (
+        <article className="mx-auto mt-24 max-w-2xl">
+          <div className="mx-auto mb-12 h-px w-12 bg-ink-soft/30" />
+
+          <section>
+            <h2 className="mb-3 text-xs tracking-widest text-ink-soft/70">
+              본래의 의미
+            </h2>
+            <p className="text-base leading-loose text-ink">
+              {obj.originalMeaning}
+            </p>
+          </section>
+
+          <section className="mt-12">
+            <h2 className="mb-3 text-xs tracking-widest text-ink-soft/70">
+              심지의 재해석
+            </h2>
+            <p className="text-base leading-loose text-ink">
+              {obj.reinterpretation}
+            </p>
+          </section>
+        </article>
+      )}
     </main>
   );
 }
-

@@ -43,7 +43,7 @@ export default function Entry() {
       {/* 간판 — "심지" */}
       <div className="absolute inset-x-0 bottom-[44%] flex justify-center">
         <h1
-          className="animate-fade-in font-display text-[44px] font-bold tracking-[0.3em] text-[color:var(--paper-light)]"
+          className="animate-fade-in font-display text-[44px] font-bold tracking-[0.3em] text-[color:var(--cream-light)]"
           style={{ opacity: 0, animationDelay: "0.6s" }}
         >
           심지
@@ -58,12 +58,12 @@ export default function Entry() {
           style={{ opacity: 0, animationDelay: "1.4s" }}
         >
           <span
-            className="font-display text-[15px] tracking-[0.4em] text-[color:var(--paper-light)]/70 transition-colors duration-300 group-hover:text-[color:var(--paper-light)]"
+            className="font-display text-[15px] tracking-[0.4em] text-[color:var(--cream-light)]/70 transition-colors duration-300 group-hover:text-[color:var(--cream-light)]"
           >
             입장하기
           </span>
           <span
-            className="mx-auto mt-2 block h-px w-12 origin-center scale-x-0 bg-[color:var(--paper-light)]/40 transition-transform duration-500 group-hover:scale-x-100"
+            className="mx-auto mt-2 block h-px w-12 origin-center scale-x-0 bg-[color:var(--cream-light)]/40 transition-transform duration-500 group-hover:scale-x-100"
             aria-hidden
           />
         </Link>

@@ -34,7 +34,7 @@ export function Ham() {
         className="fixed bottom-6 right-6 z-[110] h-12 w-12 select-none transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
         style={{
           backgroundColor: "var(--wood)",
-          color: "var(--paper-light)",
+          color: "var(--cream-light)",
           boxShadow: "0 6px 16px rgba(0,0,0,0.25), inset 0 0 0 1px rgba(0,0,0,0.4)",
         }}
       >
@@ -44,7 +44,7 @@ export function Ham() {
             className="absolute -top-1.5 -right-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full px-1 text-[11px] font-bold"
             style={{
               backgroundColor: "var(--vermilion)",
-              color: "var(--paper-light)",
+              color: "var(--cream-light)",
             }}
           >
             {count}
@@ -62,7 +62,7 @@ export function Ham() {
           onClick={() => setOpen(false)}
         >
           <aside
-            className="paper-grain h-full w-full max-w-md overflow-y-auto p-8"
+            className="cream-grain h-full w-full max-w-md overflow-y-auto p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <header className="mb-6 flex items-baseline justify-between border-b pb-4 border-ink-soft/30">
@@ -121,7 +121,7 @@ export function Ham() {
                     className="flex-1 py-3 text-sm font-bold"
                     style={{
                       backgroundColor: "var(--ink)",
-                      color: "var(--paper-light)",
+                      color: "var(--cream-light)",
                     }}
                   >
                     셈하기

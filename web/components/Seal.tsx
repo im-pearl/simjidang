@@ -23,7 +23,7 @@ export function Seal() {
       >
         <span
           className="absolute inset-0 flex items-center justify-center font-display text-[16px] font-bold tracking-widest"
-          style={{ color: "var(--paper-light)", letterSpacing: "0.04em" }}
+          style={{ color: "var(--cream-light)", letterSpacing: "0.04em" }}
         >
           심지
         </span>

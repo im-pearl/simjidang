@@ -20,7 +20,7 @@ export function Prescription({ product, onReceive, onRetry }: Props) {
   const illustVariant = illustMap[product.slug] ?? "bujeok";
   return (
     <div
-      className="paper-grain relative mx-auto w-[340px] animate-paper-drop p-7 shadow-2xl"
+      className="cream-grain relative mx-auto w-[340px] animate-paper-drop p-7 shadow-2xl"
       style={{
         boxShadow: "0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(26,20,16,0.1)",
       }}
@@ -30,7 +30,7 @@ export function Prescription({ product, onReceive, onRetry }: Props) {
         className="absolute top-3 right-3 flex h-10 w-10 items-center justify-center"
         style={{
           backgroundColor: "var(--vermilion)",
-          color: "var(--paper-light)",
+          color: "var(--cream-light)",
           transform: "rotate(-6deg)",
           fontFamily: "var(--font-display)",
           fontSize: 12,
@@ -82,10 +82,10 @@ export function Prescription({ product, onReceive, onRetry }: Props) {
           className="flex-1 py-2.5 text-sm font-bold"
           style={{
             backgroundColor: "var(--ink)",
-            color: "var(--paper-light)",
+            color: "var(--cream-light)",
           }}
         >
-          함에 넣기
+          챙기기
         </button>
       </div>
     </div>
