@@ -1,3 +1,8 @@
 .DS_Store
 *.log
 .env*.local
+
+# Playwright MCP 캡처·스냅샷 임시파일
+.playwright-mcp/
+dinotaeng-*.png
+dinotaeng-*.md

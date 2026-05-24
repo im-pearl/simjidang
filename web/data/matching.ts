@@ -1,38 +1,33 @@
-export type Mood = "답답함" | "예민함" | "무기력" | "버티는 중";
-export type Need = "보호" | "위로" | "해소" | "안정";
-export type Duration = "오늘" | "며칠" | "모르겠다";
+/**
+ * Phase 1 매칭. 두 SKU(진묘수 키링·비격진천뢰 배스밤) 안에서 닫힘.
+ * 라인업 확장 시 mood·need 옵션과 matching 규칙 동시 확장.
+ * spec §5.3 참조.
+ */
+
+export type Mood = "답답함" | "예민함" | "버티는 중";
+export type Need = "보호" | "해소";
+
+export const moods: Mood[] = ["답답함", "예민함", "버티는 중"];
+export const needs: Need[] = ["보호", "해소"];
 
 export type MatchRule = {
-  mood: Mood[];
+  mood: Mood;
   need: Need;
   product: string;
 };
 
-export const moods: Mood[] = ["답답함", "예민함", "무기력", "버티는 중"];
-export const needs: Need[] = ["보호", "위로", "해소", "안정"];
-export const durations: Duration[] = ["오늘", "며칠", "모르겠다"];
-
+// 3 × 2 = 6 조합 모두 명시. fallback 의존하지 않음.
 export const matching: MatchRule[] = [
-  { mood: ["예민함", "버티는 중"], need: "보호", product: "jinmyosu-keyring" },
-  { mood: ["답답함"], need: "해소", product: "bigyeok-bathbomb" },
-  { mood: ["무기력"], need: "위로", product: "hyang-stick" },
-  {
-    mood: ["답답함", "예민함", "무기력", "버티는 중"],
-    need: "안정",
-    product: "bujeok-paper",
-  },
+  { mood: "답답함", need: "보호", product: "jinmyosu-keyring" },
+  { mood: "답답함", need: "해소", product: "bigyeok-bathbomb" },
+  { mood: "예민함", need: "보호", product: "jinmyosu-keyring" },
+  { mood: "예민함", need: "해소", product: "jinmyosu-keyring" }, // 예민하면 자신을 지키는 것이 먼저
+  { mood: "버티는 중", need: "보호", product: "jinmyosu-keyring" },
+  { mood: "버티는 중", need: "해소", product: "bigyeok-bathbomb" }, // 이미 누적된 것이 있다
 ];
 
-const fallbacks: Record<Need, string> = {
-  보호: "jinmyosu-keyring",
-  해소: "bigyeok-bathbomb",
-  위로: "hyang-stick",
-  안정: "bujeok-paper",
-};
-
 export function prescribe(mood: Mood, need: Need): string {
-  const rule = matching.find(
-    (r) => r.need === need && r.mood.includes(mood)
-  );
-  return rule?.product ?? fallbacks[need];
+  const rule = matching.find((r) => r.mood === mood && r.need === need);
+  if (!rule) throw new Error(`No matching rule for ${mood} + ${need}`);
+  return rule.product;
 }

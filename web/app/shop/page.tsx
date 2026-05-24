@@ -29,7 +29,7 @@ export default function ShopPage() {
       style={{ backgroundColor: "var(--cream-light)" }}
     >
       <header className="mx-auto mb-10 max-w-6xl">
-        <h1 className="font-display text-3xl text-ink">진열방</h1>
+        <h1 className="font-display text-3xl text-ink">점방</h1>
         <p className="mt-2 text-sm text-ink-soft">물건을 보는 곳.</p>
       </header>
 

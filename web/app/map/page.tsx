@@ -9,34 +9,34 @@ type Place = {
   name: string;
   desc: string;
   href: string;
-  variant: "house-pharmacy" | "house-shop" | "house-archive";
+  variant: "house-oracle" | "house-shop" | "house-archive";
   position: { top: string; left: string };
 };
 
 const places: Place[] = [
   {
-    slug: "cheobang",
-    name: "처방소",
-    desc: "마음을 묻는 곳",
-    href: "/cheobang",
-    variant: "house-pharmacy",
-    position: { top: "38%", left: "20%" },
-  },
-  {
     slug: "shop",
-    name: "진열방",
+    name: "점방",
     desc: "물건을 보는 곳",
     href: "/shop",
     variant: "house-shop",
-    position: { top: "55%", left: "60%" },
+    position: { top: "26%", left: "50%" },
+  },
+  {
+    slug: "oracle",
+    name: "신당",
+    desc: "마음을 묻는 곳",
+    href: "/oracle",
+    variant: "house-oracle",
+    position: { top: "66%", left: "26%" },
   },
   {
     slug: "archive",
-    name: "기록실",
+    name: "서재",
     desc: "의미를 읽는 곳",
     href: "/archive",
     variant: "house-archive",
-    position: { top: "22%", left: "70%" },
+    position: { top: "66%", left: "74%" },
   },
 ];
 

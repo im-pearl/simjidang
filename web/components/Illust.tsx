@@ -20,7 +20,7 @@ type Variant =
   | "mountain-left"
   | "mountain-right"
   | "mountain-top"
-  | "house-pharmacy"
+  | "house-oracle"
   | "house-shop"
   | "house-archive"
   | "paws-with-paper"
@@ -255,9 +255,10 @@ export function Illust({ variant, className }: Props) {
           />
         </svg>
       );
-    case "house-pharmacy":
+    case "house-oracle":
+      // 신당 (oracle). 건물 정면 앞에 정좌한 검정 고양이.
       return (
-        <svg viewBox="0 0 160 150" className={className}>
+        <svg viewBox="0 0 160 170" className={className}>
           {/* 지붕 */}
           <path d="M10 66 L80 22 L150 66 L150 78 L10 78 Z" fill={INK} {...common} />
           {/* 벽 */}
@@ -266,6 +267,26 @@ export function Illust({ variant, className }: Props) {
           <rect x="62" y="94" width="36" height="44" fill={INK} {...common} />
           {/* 간판 */}
           <rect x="56" y="50" width="48" height="14" fill={VERM} {...common} />
+          {/* 정좌 고양이 — 건물 정면 앞 마당 */}
+          <g>
+            {/* 몸체 (정좌) */}
+            <path
+              d="M70 162 Q70 144 80 142 Q90 144 90 162 Z"
+              fill={INK}
+              {...common}
+            />
+            {/* 머리 */}
+            <circle cx="80" cy="140" r="7" fill={INK} {...common} />
+            {/* 두 귀 */}
+            <path
+              d="M75 134 L74 128 L79 132 Z M85 134 L86 128 L81 132 Z"
+              fill={INK}
+              {...common}
+            />
+            {/* 눈 (골드 두 점, 데드팬) */}
+            <circle cx="77.5" cy="140" r="1.1" fill={GOLD} />
+            <circle cx="82.5" cy="140" r="1.1" fill={GOLD} />
+          </g>
         </svg>
       );
     case "house-shop":

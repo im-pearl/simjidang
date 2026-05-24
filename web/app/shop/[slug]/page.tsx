@@ -35,7 +35,7 @@ export default function ProductDetailPage() {
         href="/shop"
         className="mx-auto mb-8 block max-w-4xl text-sm text-ink-soft hover:text-ink"
       >
-        ← 진열방
+        ← 점방
       </Link>
 
       <div className="mx-auto grid max-w-4xl gap-12 md:grid-cols-2">

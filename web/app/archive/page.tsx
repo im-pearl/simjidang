@@ -39,7 +39,7 @@ export default function ArchivePage() {
       style={{ backgroundColor: "var(--cream-light)" }}
     >
       <header className="mx-auto mb-10 max-w-5xl">
-        <h1 className="font-display text-3xl text-ink">기록실</h1>
+        <h1 className="font-display text-3xl text-ink">서재</h1>
         <p className="mt-2 text-sm text-ink-soft">의미를 읽는 곳.</p>
       </header>
 
